@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>犬种百科 | 探索世界犬类</title>
+<style>
+:root {
+  --red: #C41E3A;
+  --red-dark: #A01830;
+  --gold: #C8A87C;
+  --gold-light: #E8D5B7;
+  --cream: #FDF8F0;
+  --bg: #FBF6ED;
+  --white: #FFFFFF;
+  --text: #1a1a1a;
+  --text-secondary: #6B6B6B;
+  --text-muted: #999;
+  --border: #EDE4D8;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --font-cn: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+  --font-en: 'Georgia', 'Times New Roman', serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-cn);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 24px;
+  height: 68px; display: flex; align-items: center; justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--red), #E85D75); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; font-weight: 700; }
+.logo-text { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.logo-text span { color: var(--red); }
+.nav { display: none; align-items: center; gap: 8px; }
+.nav a { text-decoration: none; color: var(--text-secondary); font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 20px; transition: all 0.25s; }
+.nav a:hover, .nav a.active { color: var(--red); background: #FDF0F3; }
+.menu-btn { display: flex; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; width: 32px; }
+.menu-btn span { display: block; height: 2px; background: var(--text); border-radius: 1px; transition: 0.3s; }
+.menu-btn.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.menu-btn.open span:nth-child(2) { opacity: 0; }
+.menu-btn.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+.nav-mobile { display: none; position: fixed; top: 68px; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); flex-direction: column; align-items: center; justify-content: center; gap: 20px; z-index: 99; }
+.nav-mobile.open { display: flex; }
+.nav-mobile a { text-decoration: none; color: var(--text); font-size: 20px; font-weight: 600; padding: 10px 24px; border-radius: 24px; transition: all 0.25s; }
+.nav-mobile a:hover { color: var(--red); background: #FDF0F3; }
+
+/* Hero */
+.hero {
+  position: relative; padding: 60px 24px 80px; text-align: center;
+  background: linear-gradient(160deg, #FFF5F0 0%, #FBF6ED 30%, #FDF0F3 60%, #FFF5F0 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -60px; right: -80px; width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(196,30,58,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -40px; left: -60px; width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(200,168,124,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-tag { display: inline-block; font-size: 13px; color: var(--red); font-weight: 600; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 16px; background: rgba(196,30,58,0.06); padding: 6px 18px; border-radius: 20px; }
+.hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 16px; }
+.hero h1 em { font-style: normal; color: var(--red); position: relative; }
+.hero h1 em::after { content: ''; position: absolute; bottom: 2px; left: 0; right: 0; height: 8px; background: rgba(196,30,58,0.12); border-radius: 4px; z-index: -1; }
+.hero-desc { color: var(--text-secondary); font-size: clamp(15px, 2vw, 18px); max-width: 520px; margin: 0 auto 32px; line-height: 1.7; }
+.hero-stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+.hero-stat { text-align: center; }
+.hero-stat-num { font-size: 36px; font-weight: 800; color: var(--red); font-family: var(--font-en); }
+.hero-stat-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+/* Main */
+.main { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* Filter Bar */
+.filter-bar { padding: 28px 0; }
+.filter-search {
+  display: flex; align-items: center; background: var(--white); border: 1px solid var(--border);
+  border-radius: 50px; padding: 12px 22px; max-width: 480px; margin: 0 auto 20px;
+  box-shadow: var(--shadow-sm); transition: all 0.3s;
+}
+.filter-search:focus-within { border-color: var(--red); box-shadow: 0 0 0 3px rgba(196,30,58,0.08); }
+.filter-search svg { width: 20px; height: 20px; fill: none; stroke: var(--text-muted); stroke-width: 2; flex-shrink: 0; }
+.filter-search input {
+  border: none; outline: none; flex: 1; margin-left: 12px; font-size: 15px;
+  font-family: var(--font-cn); color: var(--text); background: transparent;
+}
+.filter-search input::placeholder { color: var(--text-muted); }
+.filter-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.filter-tag {
+  border: 1px solid var(--border); background: var(--white); font-family: var(--font-cn);
+  padding: 7px 18px; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 500;
+  color: var(--text-secondary); transition: all 0.25s;
+}
+.filter-tag:hover { border-color: var(--gold); color: var(--gold); }
+.filter-tag.active { background: var(--red); color: #fff; border-color: var(--red); }
+.filter-count { text-align: center; font-size: 13px; color: var(--text-muted); }
+
+/* Grid */
+.breeds-grid { display: grid; gap: 20px; padding-bottom: 60px; }
+.breed-card {
+  background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+  animation: cardIn 0.5s ease both;
+}
+.breed-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); border-color: transparent; }
+.breed-card-img {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  font-size: 72px; position: relative; overflow: hidden;
+}
+.breed-card-img::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+  background: linear-gradient(to top, rgba(255,255,255,0.5), transparent);
+}
+.breed-card-body { padding: 18px 20px 20px; }
+.breed-card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.breed-card-name { font-size: 18px; font-weight: 700; }
+.breed-card-en { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+.breed-card-badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 12px; white-space: nowrap; }
+.breed-card-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.breed-card-meta { display: flex; gap: 16px; margin-top: 12px; font-size: 12px; color: var(--text-muted); }
+.breed-card-meta span { display: flex; align-items: center; gap: 4px; }
+
+/* Empty */
+.empty { display: none; flex-direction: column; align-items: center; padding: 60px 20px; text-align: center; }
+.empty.show { display: flex; }
+.empty-icon { font-size: 56px; margin-bottom: 16px; }
+.empty h3 { font-size: 20px; margin-bottom: 8px; }
+.empty p { color: var(--text-muted); }
+
+/* Modal */
+.modal {
+  position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s; padding: 16px;
+}
+.modal.open { opacity: 1; pointer-events: auto; }
+.modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); }
+.modal-content {
+  position: relative; background: #fff; border-radius: var(--radius-xl); max-width: 560px;
+  width: 100%; max-height: 88vh; overflow-y: auto; animation: modalIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+}
+.modal-close {
+  position: sticky; top: 12px; float: right; z-index: 10; margin-right: 12px;
+  background: rgba(255,255,255,0.9); border: 1px solid var(--border); width: 36px; height: 36px;
+  border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s; color: var(--text-secondary); backdrop-filter: blur(4px);
+}
+.modal-close:hover { background: var(--red); color: #fff; border-color: var(--red); }
+.modal-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+.modal-body { padding: 24px; }
+.modal-body h2 { font-size: 26px; margin-bottom: 2px; }
+.modal-body .en-name { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+.modal-body .desc { font-size: 15px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 18px; }
+.modal-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+.modal-meta dt { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.modal-meta dd { font-size: 15px; font-weight: 600; margin-top: 2px; }
+
+/* Footer */
+.footer { background: #1C1C1E; color: #fff; text-align: center; padding: 48px 24px; margin-top: 40px; }
+.footer h3 { font-size: 22px; margin-bottom: 8px; }
+.footer p { color: rgba(255,255,255,0.55); font-size: 14px; margin-bottom: 4px; }
+.footer-top {
+  display: inline-block; margin-top: 18px; background: var(--red); color: #fff; border: none;
+  padding: 10px 28px; border-radius: 24px; cursor: pointer; font-size: 14px; font-weight: 600;
+  font-family: var(--font-cn); transition: all 0.25s;
+}
+.footer-top:hover { background: var(--red-dark); transform: scale(1.04); }
+
+/* Animations */
+@keyframes cardIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.94) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; } }
+
+/* Responsive */
+@media (min-width: 640px) { .breeds-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .breeds-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .breeds-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 768px) {
+  .menu-btn { display: none; }
+  .nav { display: flex; }
+  .nav-mobile { display: none !important; }
+}
+@media (max-width: 767px) {
+  .hero-stats { gap: 24px; }
+  .hero-stat-num { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">犬</div>
+      <div class="logo-text">犬种<span>百科</span></div>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#" class="active" data-nav="all">全部犬种</a>
+      <a href="#" data-nav="small">小型犬</a>
+      <a href="#" data-nav="medium">中型犬</a>
+      <a href="#" data-nav="large">大型犬</a>
+      <a href="#" data-nav="giant">超大型犬</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="nav-mobile" id="navMobile">
+  <a href="#" data-nav="all">全部犬种</a>
+  <a href="#" data-nav="small">小型犬</a>
+  <a href="#" data-nav="medium">中型犬</a>
+  <a href="#" data-nav="large">大型犬</a>
+  <a href="#" data-nav="giant">超大型犬</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">CANINE ENCYCLOPEDIA</div>
+  <h1>探索<em>犬类</em>的精彩世界</h1>
+  <p class="hero-desc">涵盖全球主流犬种，从娇小可爱的玩赏犬到威猛忠诚的工作犬，一站式了解每一种狗狗的性格、历史与养护要点</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">52</div><div class="hero-stat-label">收录犬种</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">犬种分组</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">体型分类</div></div>
+  </div>
+</section>
+
+<main class="main">
+  <div class="filter-bar">
+    <div class="filter-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+      <input type="text" id="searchInput" placeholder="搜索犬种名称、性格或产地...">
+    </div>
+    <div class="filter-tags" id="filterTags">
+      <button class="filter-tag active" data-filter="all">全部</button>
+      <button class="filter-tag" data-filter="small">小型犬</button>
+      <button class="filter-tag" data-filter="medium">中型犬</button>
+      <button class="filter-tag" data-filter="large">大型犬</button>
+      <button class="filter-tag" data-filter="giant">超大型犬</button>
+    </div>
+    <p class="filter-count" id="filterCount">共 52 个犬种</p>
+  </div>
+
+  <div class="breeds-grid" id="breedsGrid"></div>
+  <div class="empty" id="emptyState">
+    <div class="empty-icon">🐕</div>
+    <h3>未找到匹配的犬种</h3>
+    <p>请尝试其他关键词或调整筛选条件</p>
+  </div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-overlay"></div>
+  <div class="modal-content"><button class="modal-close">&times;</button><div id="modalInner"></div></div>
+</div>
+
+<footer class="footer">
+  <h3>犬种百科</h3>
+  <p>探索犬类世界，发现你的最佳伙伴</p>
+  <p>数据持续更新中</p>
+  <button class="footer-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部 ↑</button>
+</footer>
+
+<script>
+var breeds = [
+  // ===== 小型犬 Small (15) =====
+  { id:1, name:'吉娃娃', en:'Chihuahua', size:'small', sizeLabel:'小型犬', category:'玩赏犬', temperament:'机警活泼、忠诚护主', lifespan:'12-20年', height:'15-23cm', weight:'1-3kg', origin:'墨西哥', emoji:'🐶', gradient:'linear-gradient(135deg, #FFE0D3, #FFC3A0)', desc:'吉娃娃是世界上体型最小的犬种，以其标志性的大眼睛和竖立的大耳朵闻名。尽管体型娇小，它们拥有极大的自信和勇气，对主人极度忠诚，是非常适合城市公寓的伴侣犬。它们聪明机警，对陌生人保持警惕，是优秀的小型看门犬。吉娃娃有短毛和长毛两种类型，需要主人给予充足的关爱和适当的社交训练，避免过度娇惯导致"小型犬综合症"。' },
+  { id:2, name:'博美犬', en:'Pomeranian', size:'small', sizeLabel:'小型犬', category:'玩赏犬', temperament:'活泼好奇、聪明自信', lifespan:'12-16年', height:'18-22cm', weight:'1.5-3.5kg', origin:'德国', emoji:'🐶', gradient:'linear-gradient(135deg, #FFE8D6, #FFCBA4)', desc:'博美犬拥有狐狸般的精致面容和蓬松如球的双层被毛，是狐狸犬家族中最小的成员。它们源自德国和波兰地区，因维多利亚女王的喜爱而风靡全球。性格活泼外向，充满好奇心，喜欢成为关注的焦点。博美犬非常聪明，学习能力强，适合参加敏捷比赛和各种犬类运动。需要定期的毛发梳理和适度的运动。' },
+  { id:3, name:'腊肠犬', en:'Dachshund', size:'small', sizeLabel:'小型犬', category:'狩猎犬', temperament:'勇敢固执、聪明独立', lifespan:'12-16年', height:'20-23cm', weight:'7-14kg', origin:'德国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8D5C4, #D4A574)', desc:'腊肠犬以其独特的修长身体和短小四肢而闻名，这种特殊的体型专为进入獾的洞穴而培育。它们有三种被毛类型：短毛、长毛和刚毛。腊肠犬性格勇敢而独立，虽然体型不大，但拥有猎犬的灵魂——嗅觉灵敏，追踪能力强。它们对家人充满感情，但有时会表现得固执，需要耐心和一致的训练。由于其长脊椎结构，需要注意控制体重和避免高处跳跃，以防椎间盘问题。' },
+  { id:4, name:'法国斗牛犬', en:'French Bulldog', size:'small', sizeLabel:'小型犬', category:'伴侣犬', temperament:'温和友善、活泼爱玩', lifespan:'10-14年', height:'27-33cm', weight:'8-14kg', origin:'法国', emoji:'🐶', gradient:'linear-gradient(135deg, #E0E0E0, #C0C0C0)', desc:'法国斗牛犬拥有标志性的蝙蝠耳朵和紧凑结实的体型，是目前全球最受欢迎的伴侣犬之一。它们性格温和、友善、爱玩，不需要大量运动，是完美的公寓犬。法国斗牛犬对人类有极强的依赖感，不喜欢长时间独处，非常适合陪伴老人和城市上班族。由于面部结构短平，法国斗牛犬不耐高温，夏季需要特别注意防暑降温，避免在炎热天气下剧烈运动。' },
+  { id:5, name:'西施犬', en:'Shih Tzu', size:'small', sizeLabel:'小型犬', category:'玩赏犬', temperament:'友好活泼、忠诚温顺', lifespan:'10-16年', height:'20-28cm', weight:'4-7.5kg', origin:'中国', emoji:'🐩', gradient:'linear-gradient(135deg, #FFF0E0, #FFE0C0)', desc:'西施犬原产于中国，名字来源于"狮子"，曾是清朝皇室的专属宠物，被视为神圣的宫廷犬。它们拥有华丽飘逸的长毛和甜美可爱的面容，性格友好、活泼、充满爱心，是极佳的家庭伴侣。西施犬喜欢与人相处，对儿童和其他宠物都很友善，是十分理想的家庭犬。日常需要定期梳理毛发和眼部清洁，保持被毛整洁和健康。' },
+  { id:6, name:'约克夏梗', en:'Yorkshire Terrier', size:'small', sizeLabel:'小型犬', category:'玩赏犬', temperament:'勇敢自信、聪明机警', lifespan:'13-16年', height:'15-18cm', weight:'1.5-3.2kg', origin:'英国', emoji:'🐶', gradient:'linear-gradient(135deg, #D4C4B0, #C0A880)', desc:'约克夏梗虽体型娇小，却拥有梗犬典型的勇敢和自信。它们原本培育用于在纺织厂捕捉老鼠，后来因其美丽的长毛和高贵的气质成为维多利亚时期贵妇的最爱。约克夏梗的被毛类似人类发丝，持续生长，需要精心打理。它们聪明机警，对主人极度忠诚，是优秀的小型伴侣犬，但也保留了一定的独立性和捕猎本能。' },
+  { id:7, name:'马尔济斯犬', en:'Maltese', size:'small', sizeLabel:'小型犬', category:'玩赏犬', temperament:'温柔可爱、活泼好动', lifespan:'12-15年', height:'20-25cm', weight:'2-4kg', origin:'马耳他', emoji:'🐩', gradient:'linear-gradient(135deg, #FFF8F0, #FFF0E0)', desc:'马尔济斯犬是欧洲最古老的玩赏犬种之一，历史可追溯至古希腊时期。它们拥有一身纯白如丝的华丽长毛，气质高贵而优雅。性格温柔可爱、活泼好动，对人的依赖性极强，是最纯粹的家庭伴侣犬。马尔济斯犬不需要大量运动，室内活动即可满足需求，但被毛需要每日梳理，定期专业美容。' },
+  { id:8, name:'蝴蝶犬', en:'Papillon', size:'small', sizeLabel:'小型犬', category:'玩赏犬', temperament:'聪明优雅、活泼敏捷', lifespan:'13-16年', height:'20-28cm', weight:'3-5kg', origin:'法国/比利时', emoji:'🐕', gradient:'linear-gradient(135deg, #FFF0E8, #FFE0D0)', desc:'蝴蝶犬因耳朵形似蝴蝶翅膀而得名，是世界上最古老的欧洲玩赏犬之一。它们聪明、优雅、活泼、敏捷，在犬类智力排名中位居前列，学习能力强，在敏捷比赛中表现出色。蝴蝶犬的耳朵有两种形态：立耳（蝴蝶型）和垂耳（蛾型）。被毛中等长度，相对容易打理，只需每周梳理几次即可。适合各种家庭环境，是优秀的小型伴侣犬。' },
+  { id:9, name:'巴哥犬', en:'Pug', size:'small', sizeLabel:'小型犬', category:'玩赏犬', temperament:'温和逗趣、忠诚黏人', lifespan:'12-15年', height:'25-30cm', weight:'6-9kg', origin:'中国', emoji:'🐶', gradient:'linear-gradient(135deg, #F0E0D0, #E0C8A8)', desc:'巴哥犬原产于中国，后经荷兰传入欧洲，在维多利亚时期备受皇室宠爱。它们以扁平的面部、大大的圆眼睛和布满皱纹的前额著称，表情丰富、憨态可掬。巴哥犬性格温和、忠诚黏人、略带幽默感，是绝佳的伴侣犬。同样由于面部短平，巴哥犬容易出现呼吸问题和怕热，需要保持适宜体重，夏季注意降温。它们适合室内饲养，运动需求不高。' },
+  { id:10, name:'比熊犬', en:'Bichon Frisé', size:'small', sizeLabel:'小型犬', category:'伴侣犬', temperament:'活泼欢快、温柔友善', lifespan:'12-15年', height:'23-30cm', weight:'5-10kg', origin:'法国/比利时', emoji:'🐩', gradient:'linear-gradient(135deg, #FFFFF8, #FFF8F0)', desc:'比熊犬拥有一身卷曲蓬松的纯白被毛，宛如一团棉花糖般可爱。它们性格活泼欢快、温柔友善，几乎没有攻击性，对所有人都很友好，包括儿童和其他宠物。比熊犬非常聪明，喜欢取悦主人，但被毛护理是一项重要工作——需要每日梳理防止打结，定期修剪和洗澡。它们是理想的家庭宠物，适应性极强。' },
+  { id:11, name:'迷你雪纳瑞', en:'Miniature Schnauzer', size:'small', sizeLabel:'小型犬', category:'梗犬', temperament:'聪明活泼、勇敢忠诚', lifespan:'12-15年', height:'30-36cm', weight:'5-9kg', origin:'德国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8E0D8, #D8D0C8)', desc:'迷你雪纳瑞是标准雪纳瑞的小型化版本，拥有标志性的长眉毛和胡须。它们是梗犬中最受欢迎的品种之一，聪明活泼、勇敢忠诚，不会过度吠叫，是非常好的城市家庭犬。迷你雪纳瑞有双层被毛，外毛粗硬、底毛柔软，掉毛量少，适合过敏体质的人。它们需要定期梳理和修剪，以及适度的运动和智力游戏来保持身心健康。' },
+  { id:12, name:'北京犬', en:'Pekingese', size:'small', sizeLabel:'小型犬', category:'玩赏犬', temperament:'高贵自信、忠诚勇敢', lifespan:'12-15年', height:'15-23cm', weight:'3-6kg', origin:'中国', emoji:'🐶', gradient:'linear-gradient(135deg, #F8E8D0, #F0D8B8)', desc:'北京犬又称京巴犬，是中国最古老的犬种之一，历史上长期由皇室饲养，普通人不得私养。它们体型小巧但气质尊贵，有着狮子般的勇气和自信。北京犬的被毛丰厚华丽，需要定期梳理。性格独立而忠诚，对主人温顺，对陌生人有所保留。适合安静的室内生活，不需要大量运动，是优秀的公寓伴侣犬。' },
+  { id:13, name:'波士顿梗', en:'Boston Terrier', size:'small', sizeLabel:'小型犬', category:'伴侣犬', temperament:'友善聪明、活泼温和', lifespan:'11-15年', height:'38-43cm', weight:'5-11kg', origin:'美国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8E8E8, #D0D0D0)', desc:'波士顿梗被称为"美国绅士"，是美国培育的纯种犬。它们拥有标志性的燕尾服式配色——深色身体搭配白色胸部和面部斑纹。性格友善聪明、活泼温和，非常适合家庭饲养。波士顿梗的被毛短而光滑，极易打理。它们适应性强，无论是公寓还是别墅都能快乐生活，需要适量的日常运动。' },
+  { id:14, name:'骑士查理王小猎犬', en:'Cavalier King Charles Spaniel', size:'small', sizeLabel:'小型犬', category:'玩赏犬', temperament:'温柔深情、活泼友善', lifespan:'9-14年', height:'30-33cm', weight:'5-8kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #F0D8C0, #E8C8A8)', desc:'骑士查理王小猎犬是英国最受欢迎的玩赏犬之一，以其甜美温柔的表情和优雅的气质著称。它们是完美的家庭伴侣——温和、深情、活泼、友善，对儿童和其他动物都极其包容。这种犬有着漂亮的丝质被毛和柔软的垂耳，需要定期梳理防止打结。它们适应各种生活环境，但需要适量的日常散步和充足的陪伴时间。' },
+  { id:15, name:'迷你品犬', en:'Miniature Pinscher', size:'small', sizeLabel:'小型犬', category:'梗犬', temperament:'精力充沛、自信勇敢', lifespan:'12-16年', height:'25-30cm', weight:'4-6kg', origin:'德国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8D0B8, #D8B898)', desc:'迷你品犬常被误认为是小型杜宾犬，但实际上是更古老的品种。它们体型小巧，却拥有大型犬般的自信和气场，被称为"玩具之王"。迷你品犬精力充沛、聪明、勇敢，步态独特如马术小跑。被毛短而光滑，几乎不需要打理。它们适合活跃的家庭，需要适量的运动和丰富的精神刺激。' },
+  // ===== 中型犬 Medium (15) =====
+  { id:16, name:'边境牧羊犬', en:'Border Collie', size:'medium', sizeLabel:'中型犬', category:'牧羊犬', temperament:'极度聪明、精力充沛', lifespan:'12-15年', height:'46-56cm', weight:'14-22kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8E8F0, #D0D0E0)', desc:'边境牧羊犬被公认为世界上最聪明的犬种，具有非凡的学习能力和工作热情。它们原产于英格兰和苏格兰边境地区，世代用于牧羊，拥有强烈的牧羊本能和工作欲望。边境牧羊犬精力极其充沛，需要大量的运动和精神刺激，否则可能因无聊而产生行为问题。它们是飞盘、敏捷、服从等犬类运动的王者，但不适合缺乏时间和精力的家庭。' },
+  { id:17, name:'柴犬', en:'Shiba Inu', size:'medium', sizeLabel:'中型犬', category:'原始犬', temperament:'独立自信、忠诚机警', lifespan:'12-16年', height:'35-43cm', weight:'7-11kg', origin:'日本', emoji:'🐕', gradient:'linear-gradient(135deg, #F8E0C0, #F0C898)', desc:'柴犬是日本最古老、最受欢迎的犬种，以其狐狸般的外表、卷曲的尾巴和独立自信的性格闻名。它们是出色的家庭伴侣——爱干净、少吠叫、对主人极度忠诚。柴犬独立性较强，有时会表现出猫一样的性格特征，需要耐心和一贯的训练。它们精力适中，需要每天散步，是日本政府指定的"天然纪念物"。' },
+  { id:18, name:'柯基犬', en:'Pembroke Welsh Corgi', size:'medium', sizeLabel:'中型犬', category:'牧羊犬', temperament:'活泼聪明、勇敢友善', lifespan:'12-15年', height:'25-30cm', weight:'10-14kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #F8D8B0, #F0C088)', desc:'彭布罗克威尔士柯基犬是英国王室的标志性犬种，因伊丽莎白二世女王的喜爱而闻名全球。它们短腿长身、双耳竖立、表情灵动，活泼聪明的性格深受喜爱。尽管腿部很短，柯基犬的运动能力很强，是牧羊犬的后代。它们聪明易训，但容易发胖，需要控制饮食和适量运动，同时注意保护其长背避免受伤。' },
+  { id:19, name:'比格犬', en:'Beagle', size:'medium', sizeLabel:'中型犬', category:'狩猎犬', temperament:'友善好奇、精力旺盛', lifespan:'12-15年', height:'33-41cm', weight:'9-16kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #F8F0E8, #F0E8D8)', desc:'比格犬是经典的猎兔犬，拥有极度灵敏的嗅觉和友善外向的性格。它们是全世界最受欢迎的嗅觉猎犬之一，也是实验动物中常用的犬种。比格犬性格友善，喜欢和人以及其他狗在一起，不适合独处。它们对食物有着极大的热情，容易发胖，需要严格管理饮食。由于嗅觉本能强，外出时要注意牵绳，防止追逐气味而走失。' },
+  { id:20, name:'松狮犬', en:'Chow Chow', size:'medium', sizeLabel:'中型犬', category:'原始犬', temperament:'沉稳独立、忠诚护主', lifespan:'9-15年', height:'46-56cm', weight:'20-32kg', origin:'中国', emoji:'🦁', gradient:'linear-gradient(135deg, #E8D0A8, #D8B880)', desc:'松狮犬是中国最古老的犬种之一，以其蓝黑色的舌头、狮子般的鬃毛和独特的蹒跚步态而闻名。它们性格沉稳独立，对家人忠诚，对陌生人保持警惕，是天生的护卫犬。松狮犬的被毛浓密，需要频繁梳理。它们独立性很强，训练时需要耐心和尊重，不适合新手犬主。松狮犬在中国历史上曾被用于狩猎、拉车和护卫等多种用途。' },
+  { id:21, name:'萨摩耶犬', en:'Samoyed', size:'medium', sizeLabel:'中型犬', category:'工作犬', temperament:'友好温和、笑容甜美', lifespan:'12-14年', height:'48-60cm', weight:'16-30kg', origin:'俄罗斯', emoji:'🐕', gradient:'linear-gradient(135deg, #FFFFF8, #F8F8F0)', desc:'萨摩耶犬以其"天使的微笑"著称——微微上扬的嘴角和明亮的眼睛让它们始终看起来在微笑。它们原产于西伯利亚，被萨摩耶民族用于放牧驯鹿和拉雪橇。萨摩耶犬拥有一身华丽厚实的纯白被毛，性格友好、温和、充满爱心，对人类极度亲近，不适合做护卫犬。它们精力旺盛，需要大量运动和定期的毛发护理。' },
+  { id:22, name:'英国斗牛犬', en:'Bulldog', size:'medium', sizeLabel:'中型犬', category:'伴侣犬', temperament:'沉稳勇敢、温和友善', lifespan:'8-10年', height:'31-40cm', weight:'18-25kg', origin:'英国', emoji:'🐶', gradient:'linear-gradient(135deg, #F0E8D8, #E8D8C0)', desc:'英国斗牛犬是一种标志性的犬种，以宽厚的体格、布满褶皱的面部和意志坚定的性格而著称。它们看起来凶猛，但实际上是沉稳温和的伴侣犬，对孩子特别有耐心。英国斗牛犬运动需求很低，喜欢慵懒地躺在沙发上，是绝佳的城市公寓犬。但它们容易有健康问题，包括呼吸系统疾病和关节问题，需要特别关注饮食和体重管理。' },
+  { id:23, name:'澳大利亚牧羊犬', en:'Australian Shepherd', size:'medium', sizeLabel:'中型犬', category:'牧羊犬', temperament:'聪明灵活、忠诚勤劳', lifespan:'13-15年', height:'46-58cm', weight:'16-32kg', origin:'美国', emoji:'🐕', gradient:'linear-gradient(135deg, #E0E0F0, #C8C8E0)', desc:'澳大利亚牧羊犬虽然名字中有"澳大利亚"，但实际上是在美国培育而成的牧羊犬种。它们拥有华丽多变的被毛颜色和引人注目的蓝色或异色眼睛。澳大利亚牧羊犬聪明灵活、忠诚勤劳，是出色的工作犬和运动伙伴。它们精力极其充沛，需要大量的运动和精神刺激，适合活跃的户外生活型家庭。' },
+  { id:24, name:'巴吉度犬', en:'Basset Hound', size:'medium', sizeLabel:'中型犬', category:'狩猎犬', temperament:'温和慵懒、忠诚友善', lifespan:'10-12年', height:'28-38cm', weight:'20-29kg', origin:'法国', emoji:'🐕', gradient:'linear-gradient(135deg, #F0E0D0, #E0C8A8)', desc:'巴吉度犬以其忧郁深邃的眼神、极长的垂耳和低矮的身体而闻名，是嗅觉猎犬中嗅觉能力仅次于寻血猎犬的品种。它们性格温和、忠诚友善，虽然面部总是带着哀愁的表情，但实际上是快乐、有趣的伴侣犬。巴吉度犬的耳朵和皮肤褶皱需要定期清洁，防止感染。它们喜欢追踪气味，外出时务必牵绳。' },
+  { id:25, name:'喜乐蒂牧羊犬', en:'Shetland Sheepdog', size:'medium', sizeLabel:'中型犬', category:'牧羊犬', temperament:'聪明温顺、忠诚敏捷', lifespan:'12-14年', height:'33-41cm', weight:'6-12kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #F0D8C0, #E8C0A0)', desc:'喜乐蒂牧羊犬外形如迷你版的苏格兰牧羊犬，但它们是独立的品种。喜乐蒂原产于苏格兰设得兰群岛，用于牧放岛上的小型绵羊。它们聪明温顺、忠诚敏捷，在服从性和敏捷性比赛中表现卓越。喜乐蒂对家人温柔亲切，对陌生人有所保留，是优秀的家庭伴侣和看门犬。被毛浓密需要定期梳理。' },
+  { id:26, name:'惠比特犬', en:'Whippet', size:'medium', sizeLabel:'中型犬', category:'视觉猎犬', temperament:'温柔安静、速度飞快', lifespan:'12-15年', height:'44-56cm', weight:'10-18kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8E0D8, #D8D0C0)', desc:'惠比特犬是视觉猎犬中的优雅成员，外形类似小型灵缇。它们在家中安静温和，但在运动场上能以惊人的速度飞奔——最高时速可达56公里。惠比特犬温柔、喜欢舒适的生活，是非常好的家庭伴侣犬，对儿童友善。被毛短而光滑，几乎不需要打理。它们需要安全的封闭空间进行奔跑，但室内活动量很低。' },
+  { id:27, name:'美国可卡犬', en:'American Cocker Spaniel', size:'medium', sizeLabel:'中型犬', category:'运动犬', temperament:'活泼快乐、温柔深情', lifespan:'10-14年', height:'34-39cm', weight:'11-14kg', origin:'美国', emoji:'🐕', gradient:'linear-gradient(135deg, #F8E8D0, #F0D8B8)', desc:'美国可卡犬是最受欢迎的运动犬之一，以其华丽的被毛、甜美的表情和活泼的性格而著称。它们比英国可卡犬体型略小，被毛更为丰厚。性格活泼快乐、温柔深情，是理想的家庭伴侣犬。美国可卡犬需要较多的被毛护理——每日梳理、定期修剪和洗澡。它们温和的性格使其成为很好的治疗犬。' },
+  { id:28, name:'标准贵宾犬', en:'Standard Poodle', size:'medium', sizeLabel:'中型犬', category:'伴侣犬', temperament:'聪明优雅、活泼敏捷', lifespan:'12-15年', height:'38-60cm', weight:'20-32kg', origin:'德国/法国', emoji:'🐩', gradient:'linear-gradient(135deg, #F8F0E8, #F0E8D8)', desc:'标准贵宾犬是三种贵宾体型中体型最大的一种，也是最古老的品种。贵宾犬常被误认为只是"时尚"的展示犬，但实际上它们是极其聪明的多功能犬——善于游泳、敏捷、服从。标准贵宾犬性格优雅、活泼、敏捷，不掉毛或掉毛极少，非常适合过敏体质的人。它们需要定期专业美容和丰富的智力活动。' },
+  { id:29, name:'英国可卡犬', en:'English Cocker Spaniel', size:'medium', sizeLabel:'中型犬', category:'运动犬', temperament:'活泼友善、忠诚温顺', lifespan:'12-15年', height:'38-43cm', weight:'12-16kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #F0D8B8, #E8C898)', desc:'英国可卡犬是运动犬中的经典品种，主要用于猎取丘鹬（因此得名Cocker）。它们比美国可卡犬体型略大、头部更结实。性格活泼友善、忠诚温顺，是非常好的家庭犬和猎犬。英国可卡犬精力充沛，喜爱户外活动，需要足够的运动。垂耳需要定期检查和清洁，防止耳道感染。' },
+  { id:30, name:'威尔士梗', en:'Welsh Terrier', size:'medium', sizeLabel:'中型犬', category:'梗犬', temperament:'活泼好动、友善勇敢', lifespan:'12-15年', height:'36-39cm', weight:'9-10kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8D8C0, #D8C0A0)', desc:'威尔士梗是英国最古老的梗犬品种之一，原产于威尔士地区。它们拥有标志性的红棕色和黑色相间的刚毛被毛，性格活泼好动、友善勇敢。威尔士梗不掉毛，需要定期拔毛维护被毛质地。它们聪明、精力充沛，适合活跃的家庭生活，需要足够的运动和精神刺激。' },
+  // ===== 大型犬 Large (15) =====
+  { id:31, name:'金毛寻回犬', en:'Golden Retriever', size:'large', sizeLabel:'大型犬', category:'寻回犬', temperament:'温柔友善、聪明可靠', lifespan:'10-13年', height:'51-61cm', weight:'25-36kg', origin:'英国', emoji:'🦮', gradient:'linear-gradient(135deg, #FFE8B0, #FFD080)', desc:'金毛寻回犬是世界范围内最受欢迎的家庭犬之一，因其华丽的金色被毛和温柔友善的性格而受人喜爱。它们最初培育于苏格兰，用于在陆地和水上寻回猎获的禽鸟。金毛寻回犬聪明、友善、可靠，对儿童和老人特别温和，是理想的全能家庭伴侣。同时也广泛用于导盲犬、治疗犬和搜救犬等工作。它们精力中等，需要每天的运动和定期的被毛梳理。' },
+  { id:32, name:'德国牧羊犬', en:'German Shepherd', size:'large', sizeLabel:'大型犬', category:'牧羊犬', temperament:'忠诚勇敢、聪明威严', lifespan:'9-13年', height:'55-65cm', weight:'22-43kg', origin:'德国', emoji:'🐕‍🦺', gradient:'linear-gradient(135deg, #E8D8C0, #D8C0A0)', desc:'德国牧羊犬是全世界最受尊敬的工作犬种之一，以忠诚、勇敢和极高的智慧而著称。它们诞生于德国，最初用于牧羊，后因其卓越的工作能力广泛用于警用、军用、搜救和导盲。德国牧羊犬对家庭极其忠诚，是杰出的护卫犬和家庭伴侣。它们需要充分的运动、持续的培训和社交化，不适合长时间独处。' },
+  { id:33, name:'拉布拉多寻回犬', en:'Labrador Retriever', size:'large', sizeLabel:'大型犬', category:'寻回犬', temperament:'友善活泼、温顺聪明', lifespan:'10-14年', height:'54-62cm', weight:'25-36kg', origin:'加拿大', emoji:'🦮', gradient:'linear-gradient(135deg, #F8E8C0, #F0D8A0)', desc:'拉布拉多寻回犬连续多年高居全球最受欢迎犬种排行榜首位。它们原产于加拿大纽芬兰地区，被渔民用于协助收网和捕鱼。拉布拉多友善活泼、温顺聪明，对家人充满爱心，与儿童相处极佳。它们喜爱游泳，被毛具有防水功能，易于打理。拉布拉多容易发胖，需要注意饮食管理和保证充分的运动量。' },
+  { id:34, name:'西伯利亚雪橇犬', en:'Siberian Husky', size:'large', sizeLabel:'大型犬', category:'工作犬', temperament:'友好调皮、精力旺盛', lifespan:'12-15年', height:'51-60cm', weight:'16-27kg', origin:'俄罗斯', emoji:'🐕', gradient:'linear-gradient(135deg, #E0E0E8, #C8C8D8)', desc:'西伯利亚雪橇犬（哈士奇）拥有酷似狼的外表和独特的蓝色或棕色眼睛。它们原产于西伯利亚，是楚科奇民族培育的雪橇犬。哈士奇友好、温和、精力极其旺盛，喜欢奔跑和玩耍。它们不是看门犬——对所有人都很友好。哈士奇以"逃脱艺术家"著称，需要牢固的围栏和牵绳。它们喜欢嚎叫而非吠叫，性格独立且有时调皮捣蛋。' },
+  { id:35, name:'罗威纳犬', en:'Rottweiler', size:'large', sizeLabel:'大型犬', category:'工作犬', temperament:'自信沉稳、忠诚护主', lifespan:'8-10年', height:'56-69cm', weight:'35-60kg', origin:'德国', emoji:'🐕‍🦺', gradient:'linear-gradient(135deg, #E0D0B8, #D0B898)', desc:'罗威纳犬是古罗马时期流传下来的古老工作犬种，体魄强壮、自信沉稳。它们在德国罗特韦尔镇作为赶牛犬和护卫犬被培育。罗威纳犬对家庭极其忠诚和保护，是优秀的护卫犬和家庭伴侣。它们需要经验丰富的主人进行早期社交化和一贯的训练，以引导其强大的护卫本能向积极方向发展。罗威纳犬适合有经验的犬主。' },
+  { id:36, name:'阿拉斯加雪橇犬', en:'Alaskan Malamute', size:'large', sizeLabel:'大型犬', category:'工作犬', temperament:'友善忠诚、力量强大', lifespan:'10-14年', height:'58-66cm', weight:'34-43kg', origin:'美国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8E0D8, #D8D0C0)', desc:'阿拉斯加雪橇犬是最大、最古老的北极雪橇犬之一，由马拉缪特因纽特人培育用于拖拽重型雪橇。它们力量强大、耐力持久，能够在极寒环境中工作。阿拉斯加雪橇犬友善忠诚，但对其他动物（特别是陌生狗）可能表现出支配性和攻击倾向。它们需要大量运动和凉爽的环境，不适合热带气候和公寓生活。' },
+  { id:37, name:'杜宾犬', en:'Doberman Pinscher', size:'large', sizeLabel:'大型犬', category:'工作犬', temperament:'忠诚机警、聪明无畏', lifespan:'10-13年', height:'61-72cm', weight:'27-45kg', origin:'德国', emoji:'🐕‍🦺', gradient:'linear-gradient(135deg, #E8D8C8, #D8C0A8)', desc:'杜宾犬由德国税务官路易斯·杜宾培育，旨在创造一种既能保护主人又优雅聪慧的护卫犬。它们以优雅的流线型身材、挺立的耳朵和短而光滑的被毛著称。杜宾犬忠诚机警、聪明无畏，对家庭极度忠诚，是卓越的护卫犬和伴侣犬。它们精力充沛，需要充分的运动和精神刺激，训练应坚定但不粗暴。' },
+  { id:38, name:'拳师犬', en:'Boxer', size:'large', sizeLabel:'大型犬', category:'工作犬', temperament:'活泼忠诚、勇敢友善', lifespan:'10-12年', height:'53-63cm', weight:'25-32kg', origin:'德国', emoji:'🐕', gradient:'linear-gradient(135deg, #F0D8B8, #E8C098)', desc:'拳师犬是德国培育的中大型工作犬，以其方形的头部、强壮的体格和活泼的性格著称。它们得名于在玩耍和工作中喜欢使用前腿"拳击"的习性。拳师犬活泼忠诚、勇敢友善，对家人充满爱心，对儿童特别有耐心。它们精力旺盛，需要大量的运动，被毛短而光滑，易于护理。拳师犬终生保持童心，是永不长大的"小狗"。' },
+  { id:39, name:'秋田犬', en:'Akita', size:'large', sizeLabel:'大型犬', category:'原始犬', temperament:'忠诚勇敢、威严独立', lifespan:'10-13年', height:'58-71cm', weight:'32-59kg', origin:'日本', emoji:'🐕', gradient:'linear-gradient(135deg, #F8E0C0, #F0C898)', desc:'秋田犬是日本最受尊敬的大型犬种，被日本政府指定为"天然纪念物"。著名忠犬八公的故事让秋田犬的忠诚闻名世界。它们是大型、威严、有力的犬种，对家庭极度忠诚和保护，对陌生人保持警惕。秋田犬性格独立、勇敢，需要经验丰富的犬主进行早期社交化训练。不适合与其他同性犬只共处。' },
+  { id:40, name:'斑点犬', en:'Dalmatian', size:'large', sizeLabel:'大型犬', category:'伴侣犬', temperament:'活泼聪明、精力充沛', lifespan:'10-13年', height:'54-62cm', weight:'20-32kg', origin:'克罗地亚', emoji:'🐕', gradient:'linear-gradient(135deg, #F8F8F8, #E8E8E8)', desc:'斑点犬以其独特的白色被毛上分布黑色或肝色斑点而闻名于世，是唯一真正的斑点犬种。它们最初培育于克罗地亚的达尔马提亚地区，历史上用于马车护卫犬，与马匹有天然的亲近感。斑点犬活泼聪明、精力充沛，需要大量的运动。它们与人类关系亲密，是好的家庭犬，但精力旺盛可能不适合小空间生活。' },
+  { id:41, name:'苏格兰牧羊犬', en:'Rough Collie', size:'large', sizeLabel:'大型犬', category:'牧羊犬', temperament:'优雅温顺、忠诚聪明', lifespan:'12-14年', height:'51-61cm', weight:'18-34kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #F0D8B0, #E8C090)', desc:'苏格兰牧羊犬因文学作品和电影《灵犬莱西》而成为世界上最受喜爱的犬种之一。它们优雅美丽，拥有华丽的长毛和温柔聪慧的眼睛。苏格兰牧羊犬性格温顺、忠诚、聪明，对孩子特别友善，是理想的家庭伴侣犬。它们聪明易训，但需要定期的被毛梳理以防止打结。苏格兰牧羊犬温和的性格使其不适合做攻击性护卫犬。' },
+  { id:42, name:'魏玛犬', en:'Weimaraner', size:'large', sizeLabel:'大型犬', category:'运动犬', temperament:'聪明优雅、精力充沛', lifespan:'10-13年', height:'57-70cm', weight:'25-40kg', origin:'德国', emoji:'🐕', gradient:'linear-gradient(135deg, #D8D0C8, #C8C0B8)', desc:'魏玛犬以其独特的银灰色被毛和琥珀色或蓝灰色眼睛而著称，有"灰色幽灵"之称。它们原产于德国魏玛地区，最初是大型猎物狩猎犬。魏玛犬聪明、优雅、精力充沛，对主人极度忠诚和依赖，不喜欢独处。它们精力非常旺盛，需要大量的运动和精神刺激，适合户外活动丰富的家庭。' },
+  { id:43, name:'古代英国牧羊犬', en:'Old English Sheepdog', size:'large', sizeLabel:'大型犬', category:'牧羊犬', temperament:'温和友善、聪明适应', lifespan:'10-12年', height:'51-61cm', weight:'27-45kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8E0D8, #D8D0C0)', desc:'古代英国牧羊犬以其蓬松的长毛覆盖全身（包括眼睛）的标志性外观而广为人知。它们温和、友善、聪明，适应性很强。古代英国牧羊犬最初用于在牧场上驱赶牛羊，拥有较强的工作能力。它们对家庭充满爱心，对孩子温柔包容。被毛的日常护理是一项重要工作——需要每日梳理，定期专业美容。' },
+  { id:44, name:'万能梗', en:'Airedale Terrier', size:'large', sizeLabel:'大型犬', category:'梗犬', temperament:'聪明勇敢、友善自信', lifespan:'10-13年', height:'56-61cm', weight:'18-29kg', origin:'英国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8D0A8, #D8B880)', desc:'万能梗是梗犬中体型最大的品种，被称为"梗犬之王"。它们原产于英国约克郡的艾尔河谷，是多功能的狩猎和工作犬。万能梗聪明、勇敢、友善、自信，对家庭忠诚。它们精力充沛，需要充足的运动和精神刺激。万能梗的刚毛被毛需要定期手拔（拔毛）维护，以保持其特有的质感和颜色。' },
+  { id:45, name:'比利时马林诺斯犬', en:'Belgian Malinois', size:'large', sizeLabel:'大型犬', category:'牧羊犬', temperament:'聪明专注、勇敢忠诚', lifespan:'12-14年', height:'56-66cm', weight:'20-30kg', origin:'比利时', emoji:'🐕‍🦺', gradient:'linear-gradient(135deg, #F0D8B0, #E8C090)', desc:'比利时马林诺斯犬是四种比利时牧羊犬中精力最旺盛、工作驱力最强的品种。它们近年来在军警工作领域取代德国牧羊犬的趋势明显，因为更轻巧灵活、耐力和驱动力更强。马林诺斯犬聪明、专注、勇敢、忠诚，需要大量运动和训练。它们是专家级的犬种，不适合新手犬主或缺乏时间的家庭。' },
+  // ===== 超大型犬 Giant (7) =====
+  { id:46, name:'大丹犬', en:'Great Dane', size:'giant', sizeLabel:'超大型犬', category:'工作犬', temperament:'温和友善、耐心可靠', lifespan:'7-10年', height:'71-86cm', weight:'45-90kg', origin:'德国', emoji:'🐕', gradient:'linear-gradient(135deg, #E8D8C0, #D8C8A8)', desc:'大丹犬是世界上体型最高的犬种之一，被称为"狗中阿波罗"。尽管体型巨大，它们却是最温和的巨人——友善、耐心、可靠，对孩子特别温柔。大丹犬在室内很安静，运动需求适中。但它们寿命较短（大型犬的共同特点），且有患胃扭转的风险，需要科学喂养和管理。适合有足够空间和预算的家庭。' },
+  { id:47, name:'圣伯纳犬', en:'Saint Bernard', size:'giant', sizeLabel:'超大型犬', category:'工作犬', temperament:'温和耐心、友善忠诚', lifespan:'8-10年', height:'65-90cm', weight:'55-91kg', origin:'瑞士', emoji:'🐕', gradient:'linear-gradient(135deg, #F8E8D0, #F0D8B8)', desc:'圣伯纳犬是瑞士的国犬，因在大圣伯纳山口的救济院中救助迷途旅行者而闻名。它们体型巨大、力量惊人，但性格如同最温柔的巨人——温和、耐心、友善、忠诚。圣伯纳犬对孩子极其包容，是非常好的家庭犬。但它们也是工作量很大的犬种——巨大的食量、大量的被毛梳理和口水管理都需要主人投入足够的心力。' },
+  { id:48, name:'藏獒', en:'Tibetan Mastiff', size:'giant', sizeLabel:'超大型犬', category:'原始犬', temperament:'威严忠诚、独立护主', lifespan:'10-12年', height:'61-76cm', weight:'45-73kg', origin:'中国', emoji:'🦁', gradient:'linear-gradient(135deg, #D8C0A0, #C8A880)', desc:'藏獒是世界上最古老、最神秘的大型犬种之一，原产于青藏高原，用于保护羊群和寺院。它们体型巨大、毛发浓密、威严庄重，被誉为"东方神犬"。藏獒对主人极度忠诚，对陌生人保持警惕，护卫本能极强。它们需要经验丰富的主人进行早期社交化和持续训练。藏獒有双层被毛，每年有大规模换毛。' },
+  { id:49, name:'伯恩山犬', en:'Bernese Mountain Dog', size:'giant', sizeLabel:'超大型犬', category:'工作犬', temperament:'温和友善、忠诚可靠', lifespan:'6-10年', height:'58-70cm', weight:'32-55kg', origin:'瑞士', emoji:'🐕', gradient:'linear-gradient(135deg, #E8E0D0, #D8D0C0)', desc:'伯恩山犬是瑞士四种山地犬之一，以其标志性的三色被毛——黑色为主，胸前白色，面部和四肢有铁锈色斑纹——而闻名。它们温和、友善、忠诚，对孩子特别温柔，是极佳的家庭犬。伯恩山犬喜欢户外活动，特别是寒冷天气中的雪地运动。遗憾的是，伯恩山犬是平均寿命最短的大型犬之一，癌症发病率较高。' },
+  { id:50, name:'大白熊犬', en:'Great Pyrenees', size:'giant', sizeLabel:'超大型犬', category:'工作犬', temperament:'沉稳温和、勇敢忠诚', lifespan:'10-12年', height:'65-82cm', weight:'39-59kg', origin:'法国/西班牙', emoji:'🐕', gradient:'linear-gradient(135deg, #FFFFF8, #F8F8F0)', desc:'大白熊犬是法国和西班牙比利牛斯山区的古老犬种，数世纪以来用于保护羊群免受狼和熊的侵害。它们拥有华丽厚实的白色被毛，沉稳温和的性格，以及强大的护卫本能。大白熊犬在室内很安静，但对陌生人保持警惕，是非常好的护卫犬。它们需要定期的被毛梳理和足够的活动空间。' },
+  { id:51, name:'纽芬兰犬', en:'Newfoundland', size:'giant', sizeLabel:'超大型犬', category:'工作犬', temperament:'温柔耐心、水性出色', lifespan:'8-10年', height:'66-76cm', weight:'45-68kg', origin:'加拿大', emoji:'🐕', gradient:'linear-gradient(135deg, #E8E0D8, #D8D0C0)', desc:'纽芬兰犬是大型工作犬中的"水上救援专家"，拥有防水的双层被毛和带蹼的脚掌，是天生的游泳健将。它们被称为"保姆犬"——对孩子有着超乎寻常的温柔和耐心，历史上多次在海上救起落水者。纽芬兰犬性格温和、忠诚、勇敢，是非常好的家庭犬。但巨大的体型意味着它们需要充足的空间、食物和护理投入。' },
+  { id:52, name:'卡斯罗犬', en:'Cane Corso', size:'giant', sizeLabel:'超大型犬', category:'工作犬', temperament:'沉稳忠诚、护卫本能', lifespan:'9-12年', height:'58-70cm', weight:'40-55kg', origin:'意大利', emoji:'🐕‍🦺', gradient:'linear-gradient(135deg, #E0D0B8, #D0B898)', desc:'卡斯罗犬是意大利古老的獒犬品种，历史上用于狩猎、战争和护卫。它们体型强壮、肌肉发达、威严庄重，是天生的护卫犬。卡斯罗犬对家庭极其忠诚和保护，沉稳冷静，不会无故吠叫。它们需要经验丰富的主人、早期的社交化训练和持续的领导。卡斯罗犬是优秀的家庭护卫犬，但需要专业和负责任的管理。' }
+];
+
+var badgeColors = {
+  small: { bg:'#FFF0F0', text:'#C41E3A' },
+  medium: { bg:'#FFF8F0', text:'#C8A87C' },
+  large: { bg:'#F0F6FF', text:'#3B6FB6' },
+  giant: { bg:'#F8F0FF', text:'#7B4FBF' }
+};
+
+var currentFilter = 'all';
+var currentSearch = '';
+
+var searchInput = document.getElementById('searchInput');
+var filterTags = document.querySelectorAll('.filter-tag');
+var breedsGrid = document.getElementById('breedsGrid');
+var filterCount = document.getElementById('filterCount');
+var emptyState = document.getElementById('emptyState');
+var modal = document.getElementById('modal');
+var modalInner = document.getElementById('modalInner');
+
+function render() {
+  var q = currentSearch.toLowerCase().trim();
+  var filtered = breeds.filter(function(b) {
+    if (currentFilter !== 'all' && b.size !== currentFilter) return false;
+    if (!q) return true;
+    return b.name.indexOf(q) !== -1 ||
+      b.en.toLowerCase().indexOf(q) !== -1 ||
+      b.temperament.indexOf(q) !== -1 ||
+      b.origin.indexOf(q) !== -1 ||
+      b.category.indexOf(q) !== -1 ||
+      b.desc.indexOf(q) !== -1;
+  });
+
+  breedsGrid.innerHTML = '';
+  filterCount.textContent = '共 ' + filtered.length + ' 个犬种';
+
+  if (filtered.length === 0) { emptyState.classList.add('show'); return; }
+  emptyState.classList.remove('show');
+
+  filtered.forEach(function(b, i) {
+    var card = document.createElement('article');
+    card.className = 'breed-card';
+    card.style.animationDelay = (i * 0.04) + 's';
+    card.addEventListener('click', function() { openModal(b); });
+
+    var bc = badgeColors[b.size];
+    card.innerHTML =
+      '<div class="breed-card-img" style="background:' + b.gradient + ';">' + b.emoji + '</div>' +
+      '<div class="breed-card-body">' +
+        '<div class="breed-card-head">' +
+          '<h3 class="breed-card-name">' + b.name + '</h3>' +
+          '<span class="breed-card-badge" style="background:' + bc.bg + ';color:' + bc.text + ';">' + b.sizeLabel + '</span>' +
+        '</div>' +
+        '<p class="breed-card-en">' + b.en + ' · ' + b.category + '</p>' +
+        '<p class="breed-card-desc">' + b.desc.slice(0, 80) + '...</p>' +
+        '<div class="breed-card-meta">' +
+          '<span>📍 ' + b.origin + '</span>' +
+          '<span>⏱ ' + b.lifespan + '</span>' +
+        '</div>' +
+      '</div>';
+    breedsGrid.appendChild(card);
+  });
+}
+
+function openModal(b) {
+  modalInner.innerHTML =
+    '<div class="modal-img" style="background:' + b.gradient + ';">' + b.emoji + '</div>' +
+    '<div class="modal-body">' +
+      '<h2>' + b.name + '</h2>' +
+      '<p class="en-name">' + b.en + ' · ' + b.sizeLabel + ' · ' + b.category + '</p>' +
+      '<p class="desc">' + b.desc + '</p>' +
+      '<dl class="modal-meta">' +
+        '<dt>肩高</dt><dd>' + b.height + '</dd>' +
+        '<dt>体重</dt><dd>' + b.weight + '</dd>' +
+        '<dt>寿命</dt><dd>' + b.lifespan + '</dd>' +
+        '<dt>性格</dt><dd>' + b.temperament + '</dd>' +
+        '<dt>原产地</dt><dd>' + b.origin + '</dd>' +
+        '<dt>分组</dt><dd>' + b.category + '</dd>' +
+      '</dl>' +
+    '</div>';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+searchInput.addEventListener('input', function() {
+  clearTimeout(this._t);
+  var self = this;
+  this._t = setTimeout(function() { currentSearch = self.value; render(); }, 250);
+});
+
+filterTags.forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    filterTags.forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.querySelectorAll('[data-nav]').forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    var f = link.dataset.nav;
+    document.querySelectorAll('[data-nav]').forEach(function(l) { l.classList.remove('active'); });
+    link.classList.add('active');
+    filterTags.forEach(function(b) { b.classList.remove('active'); });
+    var t = document.querySelector('.filter-tag[data-filter="' + f + '"]');
+    if (t) t.classList.add('active');
+    currentFilter = f;
+    render();
+    document.getElementById('navMobile').classList.remove('open');
+    document.getElementById('menuBtn').classList.remove('open');
+    document.querySelector('.filter-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+modal.querySelector('.modal-overlay').addEventListener('click', closeModal);
+modal.querySelector('.modal-close').addEventListener('click', closeModal);
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+var menuBtn = document.getElementById('menuBtn');
+var navMobile = document.getElementById('navMobile');
+menuBtn.addEventListener('click', function() {
+  menuBtn.classList.toggle('open');
+  navMobile.classList.toggle('open');
+});
+
+render();
+</script>
+</body>
+</html>
